@@ -1,0 +1,20 @@
+{
+  "name": "antigravity-multiple-machine-sync",
+  "version": "1.0.0",
+  "description": "A toolkit to seamlessly synchronize the Antigravity AI pair-programmer's local context ('brain') alongside your codebase across multiple machines.",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "antigravity-sync": "./index.js"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "ai",
+    "sync",
+    "antigravity"
+  ],
+  "author": "",
+  "license": "MIT"
+}
