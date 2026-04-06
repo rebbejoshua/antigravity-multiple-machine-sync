@@ -50,15 +50,28 @@ export function loadBrain() {
     try {
       const extData = JSON.parse(fs.readFileSync(extensionsPath, 'utf8'));
       if (extData.recommendations && extData.recommendations.length > 0) {
-        console.log('Checking VS Code extensions...');
-        for (const ext of extData.recommendations) {
-          try {
-            execSync(`code --install-extension ${ext} --force`, { stdio: 'ignore' });
-          } catch (err) {
-            // Silently skip if 'code' isn't in PATH
-          }
+        console.log('\n--- VS Code Extensions Check ---');
+        let codeCliAvailable = true;
+        try {
+          execSync('code --version', { stdio: 'ignore' });
+        } catch (e) {
+          codeCliAvailable = false;
         }
-        console.log('Finished processing extensions.');
+
+        if (codeCliAvailable) {
+          console.log('Auto-installing recommended extensions...');
+          for (const ext of extData.recommendations) {
+            try {
+              execSync(`code --install-extension ${ext} --force`, { stdio: 'ignore' });
+            } catch (err) { }
+          }
+          console.log('Finished installing extensions.');
+        } else {
+          console.log('\x1b[33m%s\x1b[0m', '⚠️ VS Code CLI (`code`) is not found in PATH on this machine!');
+          console.log('\x1b[33m%s\x1b[0m', 'Please MANUALLY install the following project extensions in your IDE:');
+          extData.recommendations.forEach(ext => console.log('\x1b[36m%s\x1b[0m', `   -> ${ext}`));
+        }
+        console.log('--------------------------------\n');
       }
     } catch (err) {
       console.error('Error processing extensions.json:', err);
