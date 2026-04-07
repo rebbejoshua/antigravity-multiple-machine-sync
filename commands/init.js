@@ -18,7 +18,7 @@ export function initProject() {
     pkg.scripts['load'] = "git pull && npm install && npx antigravity-sync load";
   }
 
-  fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2));
+  fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n');
   console.log('Successfully injected save and load scripts into your package.json!');
   console.log('Run `npm run save` when finishing your session, and `npm run load` when switching machines.');
 }
