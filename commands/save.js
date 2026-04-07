@@ -20,10 +20,10 @@ export function saveBrain() {
     if (!fs.existsSync(currentDir)) return;
     const items = fs.readdirSync(currentDir);
     for (const item of items) {
-      const fullPath = path.join(currentDir, item);
-      if (fullPath.includes('browser_recordings') || fullPath.includes('logs') || fullPath.includes('code_tracker') || fullPath.includes('node_modules')) {
+      if (['browser_recordings', 'logs', 'code_tracker', 'node_modules', '.git'].includes(item)) {
         continue;
       }
+      const fullPath = path.join(currentDir, item);
       const stat = fs.statSync(fullPath);
       if (stat.isDirectory()) {
         walkAndCopy(fullPath);
